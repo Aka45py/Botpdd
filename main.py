@@ -32,7 +32,7 @@ intents.members = True
 bot = commands.Bot(command_prefix='!', intents=intents)
 
 Reglement_id = 1031818811265011712
-Application_pdd = 1438894898534154260
+Application_pdd = 1563444597332385792
 
 WELCOME_CHANNEL_ID = 1004871766201614416
 WELCOME_COOLDOWN = 15
