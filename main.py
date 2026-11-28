@@ -88,28 +88,41 @@ async def send_group_message():
 
     welcome_lock = True
 
-    channel = bot.get_channel(WELCOME_CHANNEL_ID)
-    if not channel:
-        print("[LOG] Canal de bienvenue introuvable")
-        welcome_lock = False
-        return
+    try:
+        channel = bot.get_channel(WELCOME_CHANNEL_ID)
+        if not channel:
+            print("[LOG] Canal de bienvenue introuvable")
+            return
 
-    mentions = " ".join(m.mention for m in welcome_queue)
+        mentions = " ".join(m.mention for m in welcome_queue)
 
-    await channel.send(f"""Bienvenue {mentions} sur le discord des Challenges PDD !
-Pour participer à nos Challenges, quelques règles essentielles :
-Nous t'invitons à lire les **règlements** <#{Reglement_id}> (règlements distincts des courses et des records)
-Ton **pseudo Discord PDD doit être identique au nom de ton bateau** ⛵️ (nom de bateau – initiales Team / prénom)
-Pour chaque course, l'inscription se fera sur une **application web** développée en interne <#{Application_pdd}>
-Un **Pavillon à hisser (Pays + Département)** 🏳️ sera précisé pour chaque course
-Des courses OFF hors challenge PDD sont également proposées
+        await channel.send(f"""Bienvenue {mentions} sur le discord des Challenges PDD Voile Virtuelle !
+
+Quelques règles essentielles à lire et respecter ***""")
+
+        file = discord.File("regles.png", filename="regles.png")
+        await channel.send(file=file)
+
+        await channel.send("""Nous t'invitons à lire les **règlements des régates** dans le salon ➡️<#{1031818811265011712}> (règlements distincts des courses et des records)
+
+⚠️ Ton **pseudo Discord PDD doit être identique au nom de ton bateau** ⛵️ (nom de bateau – initiales Team / prénom)
+
+Les inscriptions aux courses se font sur une **application web** développée en interne ➡️ <#{1563444597332385792}> après adhésion à l'Association CHALLENGE PDD VOILE VIRTUELLE
+
+Présente toi succinctement à ton arrivée sur le salon d'accueil ➡️<#{1576103463279136962}>
+
 Au plaisir de te voir sur les flots avec nous 🌊""")
 
-    print("[LOG] Message de bienvenue envoyé")
+        print("[LOG] Message de bienvenue envoyé")
 
-    welcome_queue.clear()
-    last_welcome_time = time.time()
-    welcome_lock = False
+        welcome_queue.clear()
+        last_welcome_time = time.time()
+
+    except Exception as e:
+        print(f"[ERREUR] Envoi du message de bienvenue : {e}")
+
+    finally:
+        welcome_lock = False
 
 # -------------------------------
 # 🚀 Lancement
