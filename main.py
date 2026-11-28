@@ -34,7 +34,7 @@ bot = commands.Bot(command_prefix='!', intents=intents)
 Reglement_id = 1031818811265011712
 Application_pdd = 1563444597332385792
 
-WELCOME_CHANNEL_ID = 1004871766201614416
+WELCOME_CHANNEL_ID = 1572256515723763732
 WELCOME_COOLDOWN = 15
 
 last_welcome_time = 0
@@ -90,28 +90,34 @@ async def send_group_message():
 
     try:
         channel = bot.get_channel(WELCOME_CHANNEL_ID)
+
         if not channel:
             print("[LOG] Canal de bienvenue introuvable")
             return
 
         mentions = " ".join(m.mention for m in welcome_queue)
 
-        await channel.send(f"""Bienvenue {mentions} sur le discord des Challenges PDD Voile Virtuelle !
+        embed = discord.Embed(
+            description=f"""Bienvenue {mentions} sur le discord des Challenges PDD Voile Virtuelle !
 
-Quelques règles essentielles à lire et respecter ***""")
+Quelques règles essentielles à lire et respecter 
 
-        file = discord.File("Regles_Discord_PDD.png", filename="Regles_Discord_PDD.png")
-        await channel.send(file=file)
-
-        await channel.send("""Nous t'invitons à lire les **règlements des régates** dans le salon ➡️<#{1031818811265011712}> (règlements distincts des courses et des records)
+Nous t'invitons à lire les **règlements des régates** dans le salon <#1031818811265011712> (règlements distincts des courses et des records)
 
 ⚠️ Ton **pseudo Discord PDD doit être identique au nom de ton bateau** ⛵️ (nom de bateau – initiales Team / prénom)
 
-Les inscriptions aux courses se font sur une **application web** développée en interne ➡️ <#{1563444597332385792}> après adhésion à l'Association CHALLENGE PDD VOILE VIRTUELLE
+Les inscriptions aux courses se font sur une **application web** développée en interne <#1563444597332385792> après adhésion à l'Association CHALLENGE PDD VOILE VIRTUELLE
 
-Présente toi succinctement à ton arrivée sur le salon d'accueil ➡️<#{1576103463279136962}>
+Présente toi succinctement à ton arrivée sur le salon d'accueil <#1576103463279136962>
 
-Au plaisir de te voir sur les flots avec nous 🌊""")
+Au plaisir de te voir sur les flots avec nous 🌊""",
+            color=discord.Color.blue()
+        )
+
+        file = discord.File("Regles_Discord_PDD.png", filename="Regles_Discord_PDD.png")
+        embed.set_image(url="attachment://regles.png")
+
+        await channel.send(embed=embed, file=file)
 
         print("[LOG] Message de bienvenue envoyé")
 
