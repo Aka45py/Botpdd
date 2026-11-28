@@ -100,7 +100,7 @@ async def send_group_message():
 
 Quelques règles essentielles à lire et respecter ***""")
 
-        file = discord.File("regles.png", filename="regles.png")
+        file = discord.File("Regles_Discord_PDD.png", filename="Regles_Discord_PDD.png")
         await channel.send(file=file)
 
         await channel.send("""Nous t'invitons à lire les **règlements des régates** dans le salon ➡️<#{1031818811265011712}> (règlements distincts des courses et des records)
