@@ -34,7 +34,7 @@ bot = commands.Bot(command_prefix='!', intents=intents)
 Reglement_id = 1031818811265011712
 Application_pdd = 1563444597332385792
 
-WELCOME_CHANNEL_ID = 1572256515723763732
+WELCOME_CHANNEL_ID = 1004871766201614416
 WELCOME_COOLDOWN = 15
 
 last_welcome_time = 0
@@ -99,8 +99,6 @@ async def send_group_message():
 
         embed = discord.Embed(
             description=f"""Bienvenue {mentions} sur le discord des Challenges PDD Voile Virtuelle !
-
-Quelques règles essentielles à lire et respecter 
 
 Nous t'invitons à lire les **règlements des régates** dans le salon <#1031818811265011712> (règlements distincts des courses et des records)
 
